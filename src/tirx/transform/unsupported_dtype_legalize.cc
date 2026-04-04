@@ -267,7 +267,7 @@ class ComputeLegalizer : public StmtExprMutator {
     PrimExpr value = PromoteToTarget(op->value);
     Var var = op->var;
     if (value.dtype() != op->value.dtype()) {
-      var = op->var.copy_with_dtype(op->value.dtype());
+      var = op->var.copy_with_dtype(value.dtype());
       var_remap_[op->var] = var;
     }
 
@@ -297,7 +297,7 @@ class ComputeLegalizer : public StmtExprMutator {
     PrimExpr value = PromoteToTarget(op->value);
     Var var = op->var;
     if (value.dtype() != op->value.dtype()) {
-      var = op->var.copy_with_dtype(op->value.dtype());
+      var = op->var.copy_with_dtype(value.dtype());
       var_remap_[op->var] = var;
     }
 
